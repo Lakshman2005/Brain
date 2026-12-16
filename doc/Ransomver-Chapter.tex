@@ -1,0 +1,565 @@
+\textbf{INTRODUCTION}
+
+Ransomware is a type of malicious software that prevents access to
+computer system or files unless a specific amount of money is paid, they
+are most often cryptocurrency in exchange for restoring access or
+decrypting files. In the relatively short history of the Internet, a
+relationship has developed between crime and technology (Anwar
+et.al.,2023). Ransomware can be delivered by phishing emails, fraudulent
+websites, or false advertisings. Phishing emails includes attachments or
+links when they are clicked get triggered and downloaded and the
+ransomware can be executed. The ransomware hardware have a high degree
+of capability inbuilt to run a 64 bit code from its 32 bit TOR dropper,
+recent malware variants are known to switch execution processor from 32
+bit to 64 bit on a WOW 64 bit environment.
+
+The first ever instance of ransomware wall discovered in 1985 and was
+called as AIDS Trojan, it was distributed via floppy disks and was
+demanded payment through postal services. The next discovery was crypto
+locker ransomware in 2013, however this one gained significance because
+it demanded payments through bitcoins enabling attackers to be more
+anonymous. The collected data will be in crypto ransomware type from
+that we can extract features like IP address, file length, URL (Bertia
+et.al.,2022). The Ransom as a service (Raas) model emerged in 2016
+allowing non-technical individuals to launch ransomware by using
+pre-built malware kits as a result, ransomware variants have become more
+popular. Next discoveries are Wanna cry and Notpetya in 2017 caused
+large scale ransoms leading financial losses and now the present
+ransomware is targeted ransomware attacks targets high profile
+individuals.
+
+There are mainly two types of ransomwares and they are locker ransomware
+and crypto ransomware. Let us know some more about them Locker
+ransomware, this type of malware blocks the basic computer functions
+like mouse or keyboard and you may be denied to use a certain service
+(Chen et.al.,2017). But the good news is that it does not usually
+targets critical files it just wants to lock you out. The crypto
+ransomware, the main aim of this ransomware is to encrypt your important
+data.
+
+\includegraphics[width=2.48387in,height=2.54811in]{./media/image1.jpeg}
+
+Figure 1. Types of Ransomware
+
+The main impact of ransomware are on businesses which includes data loss
+and data breaches there maybe chance of exposing of sensitive
+information. And ransomware violates the customer's data and leads
+reputational damage of the organization and ultimately leading to
+financial losses. Also the impacts on individual is high few are
+emotional distress and identity threat.
+
+Few detection techniques are discovered in order to overcome the
+ransomware, they are Detection by signature, is termed to be the least
+complex method for identifying the presence of malware within any
+framework. Another way is Detection by behaviour, this works by
+detecting any suspicious or uncommon conduct performed by ransomware.
+Detection by abnormal traffic ransom can be detected by noticing and
+searching for irregular traffic and observing record tasks in
+endpoint-level type of conduct based danger recognition.
+
+\textbf{BASICS OF NEURAL NETWORKS}
+
+Neural network regions are considered as important type of machine
+learning that have created significant interest due to their productive
+approaches to complex problems (Ekta et.al.,2022). The neural networks
+are computational models which are inspired by the brain's structure and
+its function. They consist of neurons also called as nodes that are
+organized in layers and consists of weights. The neural networks
+operates by modifying their weights, this process is called as training
+using this data and with the help of input data the neural networks make
+decisions or predictions.
+
+\includegraphics[width=2.83112in,height=2.22341in]{./media/image2.jpeg}
+
+Figure 2. Neural Network Architecture
+
+The Deep learning algorithm can also be called as deep neural network
+(DNN), it is a part of machine learning that is made up of neural
+networks and consists of many layers and hence called as deep neural
+networks (Huang et.al.,2009). The Deep learning algorithm collects the
+data from hierarchical representations, and it extracts the data from
+various images called as image recognition and various other tasks.
+
+Convolution neural networks (CNNs) are type of specialised neural
+networks that are designed for processing grid like data such as images
+and etc (Li et.al.,2019). They use convolution layers to acquire
+features that are hierarchical features from the input images. CNNs are
+considered to be highly performable and effective in tasks especially
+image classification, image segmentation and object detection.
+
+\includegraphics[width=6.26806in,height=2.43194in]{./media/image3.jpeg}
+
+Figure 3. Convolution Neural Networks Framework
+
+Inception Net is a deep neural network consisting of blocks that are
+repeating where the output of one box acts as input to the other and
+each block is termed to be a inception block. And its importance is to
+perfectly process the data consisting in the images. The importance of
+the dense Net is to increase the flow of information, effectiveness
+inside a network. In dense Net for exchanging the information
+effectively, all the layers inside dense net were connected directly.
+
+\includegraphics[width=4.48232in,height=2.63596in]{./media/image4.jpeg}
+
+Figure 4. Inception Net V1 (Google Net)
+
+\textbf{INCEPTION NET AND DESNSE NET FOR RANSOMWARE DETECTION}
+
+Inception Net and Dense Net both are Deep Learning models which are used
+especially for computer vision tasks very commonly some of them includes
+image segmentation, classification, and object detection. How ever both
+can be used for detecting ransomware and their unique qualities may have
+an impact on how effective they act in this particular situation. The
+newer versions of Inception Net like InceptionV3 are well known for
+their ``Inception Models.'' These modules allow the network efficiently
+by capturing both local and global characteristics through the ability
+to parallel convolutions at various scale through same layer. Inception
+Net can identify different complex patterns and also characteristics
+from the inputted data (such as system behaviour or file content) that
+can suggest illegal activities in the view of ransomware detection. Its
+capability to perform multi-scale feature analysis can be helpful in
+identifying minute errors of ransomware outbreaks. Because of its
+architecture Inception Net can efficiently detect difficult ransomware
+variations by capturing complex relations and hierarchical patterns
+in~the~given~data\textbf{.} In the dense Net the layers are closely
+connected. Every single layer in this model, takes the input from all
+the before layers directly. The main advantage of dense net is, it will
+help in reusing the feature and motivate the feature propagation through
+the entire network. When it comes to ransomware detection, the closely
+connected layers of the dense net provides the way for flow of data and
+grads, by doing this, it can help learning the patterns that are very
+accurate at finding out the difference between ransomware or not.
+InceptionNet can identify different complex patterns and also
+characteristics from the inputted data (such as system behaviour or file
+content) that can suggest illegal activities in the view of ransomware
+detection. Its capability to perform multi-scale feature analysis can be
+helpful in identifying minute errors of ransomware outbreaks. Because of
+its architecture InceptionNet can efficiently detect difficult
+ransomware variations by capturing complex relations and hierarchical
+patterns in the given data.
+
+Every individual model has their own flaws, weaknesses and limitations.
+The ensemble approach helps to overcome these weaknesses by combining
+two or more models which results in improving their overall performance
+and reliability. Usually, ensemble approach facilitates by reducing
+over-fitting and increasing feature diversity also helps in achieving
+higher accuracy through combining the precisions. By combining the
+outputs of various model, the ensemble approach provides more
+understanding into decision making process of many different models by
+improving the understanding and awareness of ransomware detection
+outcomes. The combination of models InceptionNet and DenseNet is proved
+to be the most suitable method for attaining accuracy of the outcome by
+highlighting the strengths of both the architectures and is also
+considered to be superior rather than using Res Net or~VGG Net~alone.
+
+\textbf{ENSEMBLE LEARNING}
+
+Combining both inception Net and dense Net algorithms through an
+ensemble technique in which helps us in combining multiple models in
+order to get a strong model with best accuracy, which increases the
+strength of the ransomware detection model (Matloob, et.al.,2021). This
+ensemble architecture (combination of dense net and inception net
+algorithms) helps us with feature extraction by digging deep into the
+both algorithms parallel which helps us in providing a detailed set of
+features for classified accurate result. The following outlines how the
+operations are involved in ensemble approach: The ensemble approach for
+the malware detection adds up the powerful features of this individual
+algorithms i.e. dense net and inception net combining with its own
+features, and later the both algorithms make a collaborative framework
+in which each network, in its own algorithm which has unique
+capabilities, can be used as a powerful model which strengthens network
+(Matloob, et.al.,2021).
+
+\includegraphics[width=5.24804in,height=4.03226in]{./media/image5.jpeg}
+
+Figure 5. Basics of Ensemble Learning
+
+This collaborative work is defined as an ensemble approach Taking an
+example, the input image we send through this ensemble architecture
+combines both the algorithms within. The ensemble architecture consists
+of both algorithms with each creating its own set of featured maps
+(Mienye et.al.,2022). The result involves both the networks through this
+ensemble method that can be anything like averaging probabilities etc.
+(the formula in the image says it all about the ensemble technique
+approach). The ensemble learning again combines the both algorithms and
+makes a strong fusion of information out of this.
+
+There are already existing work for detecting the ransomware but in here
+specifically we are using the ensemble of both Inception Net and Dense
+Net models and their unique advantages (Noorbehbahani et.al.,2019). In
+many of the projects only one Machine Learning or Deep Learning model
+advantages are taken into consideration. But this ensemble approach
+combines the advantages of both the InceptionNet and DenseNet model's
+advantage which enhances the system's robustness and reliability and
+also by mitigating the individual model's weakness. Both InceptionNet
+and DenseNet models are known for their extraction capabilities,
+especially when we are dealing with complex system behaviours. The
+ensemble technique highlights the strengths of both the models by
+allowing the extraction of intricate patterns and features which are
+difficult in identifying the ransomware.
+
+The ensemble of InceptionNet and DenseNet model allows us to detect
+comprehensive ransomware by identifying both the global and local
+features, strongly indicative of hierarchical systems and ransomwares.
+And the system which has been built using this can now been able to
+recognize unique and variable characteristics of ransomware by applying
+this ensemble technique. The approach we have developed for our project
+allows both flexibility and adaptability in learning representations
+both in different depths and scales which makes it appropriate for
+identifying emerging threats of ransomwares.
+
+\includegraphics[width=3.11117in,height=6.54167in]{./media/image6.jpg}As
+new variety of ransomware comes to light the ensemble approach quickly
+can update itself and adjusts to handle them (Noorbehbahani
+et.al.,2019). The ensemble approach has the potential to surpass
+individual models in term of accuracy and reliability by integrating the
+results of number of different models. Having reduced false positives
+and false negatives ransomwares can be detected more successful as a
+result the boost in the performance is seen. Over all by integrating the
+strengths of multiple deep learning architectures our projects ensemble
+of both the models Inception Net and Dense Net approach for Detecting
+ransom.
+
+Figure 6. Ensemble Learning Framework for Ransomware Detection
+
+obtained through many methods like concatenation (like in python string
+concatenation), weighted averaging (average weights)..etc. ,in other
+sentence, this ensemble learning makes most benefit out of the strength
+of algorithms by combining them. If required additional transitions
+layers can be added but figuring out the dimensions of the layers
+(feature maps) in the algorithms and integrate it. Some models may seem
+to be nonlinear that can be also considered by using other functions
+like activation model etc. \ldots in order to add up the power for the
+model with no single input leaving behind for accurate result. At final,
+for ensemble architecture, the global average pooling is applied in
+order to take the best which is applied to the last layer, followed by
+SoftMax classifier for detecting the ransomware thoroughly. The ensemble
+model, combining the parallel feature extraction of Inception Net and
+the dense connectivity of dense Net, excels in capturing intricate
+patterns (small patterns hidden in complex way) and relationships within
+ransomware data, leading to a more accurate and robust detection system.
+
+Table 1: Hyperparameter values
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{HYPERPARAMETER}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{VALUES}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Learning rate & 0.005 \\
+Batch Size & 64 \\
+No. of epochs & 10 \\
+Dropout rate & 0.4 \\
+Weight Decay & 1e-5 \\
+Optimizer Type & Adam \\
+Inception Net parameters & \\
+-No.of layers & 5 \\
+-Filters sizes & 32 to 256 \\
+Dense Net parameters & \\
+-Growth Rate & 32 \\
+-No.of Blocks & 4 \\
+\end{longtable}
+}
+
+\textbf{RANSOMWARE DETECTION TECHNIQUES}
+
+In the society of computers there is an essential part of world that
+participating in our lives. This detection methods are typically
+involved a combination of structure or signature-based detection, the
+pattern and its behaviour that which based on detection elements that
+need to involved heuristic researches (Santangelo et.al.,2021). Malware
+is used to describe of a piece of software to built with harming whole
+the system of computer this malware are exposed during early of the
+1970s to cause much damages and diversions that tends to possible most
+types of it involves Trojans, Spywares, viruses , worms, In this
+research processes we can make you learn more elements of malware
+detection according by its effective techniques malign software is a
+type of ransomware validation that can give access to user's computer
+system, this will be encrypt the information of the data exporting
+essentially to the useless system until and unless the ransom amount is
+paid usually in the form of bitcoins these process is to remain updated
+whole the duration of attack its able to set it up the working
+environment in background by this process and also creating the back
+door for the computer system (Usha et.al.,2021). The systems can be
+adopted to evolve ransomware threats by continuous of retraining on
+latest data and upgrading the models.
+
+\includegraphics[width=6.26597in,height=2.80575in]{./media/image7.jpeg}
+
+Figure 7. Ransomware Detection Techniques and Methods
+
+It requires huge number of qualities that train data and careful edging
+to complete validity for optimal performance. Ransomware by the machine
+learning techniques from a survey they studied the sharp occurrence of
+ransomware attack there are some different types of ransomware like CPU
+user usage and also system usage that is RAM and the net flows of
+dataset, machine learning algorithm such as Logistic , Regression and
+Bayesian Network to extract accurate output and also each and every
+respective algorithms has its own pros and cons with real time events so
+the best valid model which can be handled by system that can be chose by
+system we improve on this study further using various machine learning
+algorithms. The research emphasized on the need of improving machine
+learning related approaches different strategies and by using ML
+techniques. Research papers of previous helps to know the current
+literature existing on the subject and it helped for improving the
+existing work and further scope of research from various papers. The
+real work of ransomware threats which based on characteristics which
+similar to ransomware but it mostly rely on signatures but rather with
+the normal attributes of malicious application and the files analysis
+that closely monitors the ransomware that related attributes placed with
+various patricians this will make scan suspicious files of its attached
+extensions with encrypted files.
+
+Table 2. Different Ransomware Detection Techniques.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.3611}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.6333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Detection Techniques}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Description}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Signature-based detection & Utilizes signatures to find out known
+ransomware species. \\
+Machine Learning & Utilizes Machine learning algorithms to find out file
+behaviour and system activities. \\
+Heuristic Analysis & Finds out ransomware behaviour patterns. \\
+Behaviour-based Detection & Monitors system behaviour for anonymous
+activities. \\
+Anomaly Detection & Identifies deviations from normal system
+behaviour. \\
+File Reputation Analysis & Checks the reputation of files against known
+databases. \\
+\end{longtable}
+}
+
+The computer systems habituated for progress of ransomware threats
+detection by continuous process of retraining on latest data and
+upgrading the models. It needs maximum number of qualities that train
+the data and carefully edging to complete validity for optimal
+performance.
+
+\includegraphics[width=6.26806in,height=1.79444in]{./media/image8.jpeg}
+
+Figure 8. Ransomware Detection using Machine Learning
+
+Deep learning detection technique has its own unique that offers
+advantages of automated machine learning complex patterns and features
+from data, it improves detection features effectively compared to
+traditional detection of machine learning approaches this required large
+amounts of labelled training data.
+
+\includegraphics[width=6.26806in,height=1.92014in]{./media/image9.jpeg}
+
+Figure 9. Ransomware Detection using Deep Learning
+
+Ensemble learning involves an important role in ransomware detection
+with merging various multiple models to growing process for the total
+detection range and robustness improve version it combines diverse
+models for ensemble learning techniques like boosting, bagging, and also
+stacking to grow the level of performance of detection results by
+providing its valuable insights into the ransomware.
+
+\includegraphics[width=6.26806in,height=4.34167in]{./media/image10.png}
+
+Figure 10 . Performance Analysis of Ensemble Model
+
+\textbf{PRACTICAL APPLICATIONS AND CASE STUDIES}
+
+The Industrial operating systems and operational technologies are
+interconnected to monitor and behave production processes involving
+singular machines. Human to machine interface is a user interface that
+operators from humans and for working professionals seeking to enhance
+their managerial abilities, the incorporation of case studies and
+practical applications in management courses proves invaluable. They
+provide valuable insights into how theories are applied in practical
+situations, offering lessons that can be learned from real experiences
+(Vinayakumar et.al.,2019). By employing predictive analytics, medical
+professionals can anticipate disease outbreaks, improve patient care,
+and optimize resource allocation. A case in point is the use of machine
+learning to predict diabetes in patients. the analysis of conservation
+efforts, sustainable practices, or the impact of human activities on the
+environment. For example, a case study on the Great Barrier Reef could
+discuss the impacts of climate change and pollution on marine ecosystems
+and the efforts being made to protect and restore Case studies that are
+real-life scenarios or situations that allow students to analyse and
+solve complex problems faced by businesses (Zhang et.al.,2017). Learning
+from others\textquotesingle{} experiences is a cornerstone of effective
+education. Case studies enable students to learn from both the successes
+and failures of actual companies. By incorporating case studies based on
+current industry trends and challenges, learners can relate their
+coursework to their day-to-day responsibilities. A case study on the
+implementation of blended learning in a school district could reveal the
+benefits and challenges of integrating technology into traditional
+teaching methods.
+
+* Real-World Application Scenarios
+
+The patterns of ensemble methods will tends to lead machine learning
+approaches of real-world applications scenarios of ransomware detection
+techniques will be created various industries and its related use cases
+it trigger automated reacting actions as infected files in quarantining
+or by making termination malicious processes it involves it role in the
+email security, cloud security and industrial control system security by
+critical infrastructure on industrial control systems to operate
+essential process and services.
+
+* Case Study: Detecting and Mitigating a Ransomware Attack
+
+Ransomware continues to evolve with increasing levels of secrecy and
+sophistication, posing an unacceptable level of risk to governments, The
+ransomware ecosystem consists of multiple actors. Most notably, this
+includes targeted user hosts and malicious command and
+control.~Following the attack, the criminal blocks users from accessing
+corporate devices, email addresses and internal systems.
+
+\textbf{CONCLUSION, FUTURE DIRECTIONS AND EMERGING TRENDS}
+
+Since 2016, there have been notable developments in artificial intellect
+programs particularly deep learning which signifies the use of more
+sophisticated methods to detect ransomware. However, the untapped
+potential exists within big data analytics that can be used to enhance
+the detection and mitigation efforts against ransomware attacks. In
+addition, these innovative defenses must address an increasing
+prevalence of businesses being targeted by this form of cybercrime.
+Researchers suggest a number of ways to deal with such threats hence
+giving weight to new means of protection. The usage of machine learning
+intellectual algorithms is becoming popular in combating ransomware;
+therefore, it creates an opportunity for adapting rapidly to emerging
+attack tactics and thus necessitates comprehensive surveys in this
+domain. Although there are many surveys on different aspects of
+ransomware, our study is unique in addressing the use of smart
+algorithms to identify ransomware attacks and offers a fresh perspective
+compared to existing studies. Ransomware on the other hand, which is a
+widespread cyber menace targeting diverse systems such as PCs, mobile
+devices and IoTs aims at financial gains through untraceable
+cryptocurrencies like Bitcoin. The development of ransomware in terms of
+untrickable payment means and cryptographic techniques has resulted in
+the rise of complex attack strategies that include system
+vulnerabilities and the employment of advanced encryption methods in
+order to resist reverse engineering. Ransomware detection in different
+platforms such as Windows OS, real-time environments, networks, and
+healthcare systems heavily relies on important intelligent algorithms
+like Decision Trees, Random Forests, and Deep Learning. A subset of
+machine learning -- deep learning- has the benefit of extracting useful
+intelligence from raw data while Random Forest and Decision Tree embody
+the assembling method as well as recursive construction to enhance
+detection accuracy or robustness correspondingly. These algorithms are
+part of a holistic ransomware attack defence mechanism. Furthermore,
+intelligent algorithms such as Random Forest, Decision Tree, and Deep
+Learning have shown a lot of promise in terms of detecting ransomware
+attacks across different platforms from virtual machines to industrial
+IoT environments. These algorithms use advanced techniques like
+meta-feature extraction, flow-based analysis, and feature filtration to
+improve detection accuracy and robustness. The changing nature of
+ransomware threats and the ongoing efforts required to deal with them
+effectively are highlighted by issues such as evasion via behavioural
+change and the need for real-time classification despite their efficacy.
+Besides employing Random Forest and Decision Tree alone, diverse
+intelligent algorithms like SoftMax and Gradient Tree Boosting are
+utilized for ransomware detection due to their own pros and cons. This
+integration underscores the necessity for a multifaceted defence
+strategy against evolving cyber threats. Effective sourcing of data is
+vital for the construction of vast ransomware detection models, with the
+emergence of deep learning and Random Forest as major selections being
+indicative of an advanced direction in detection. In diverse areas of
+application such as virtual environments and healthcare systems,
+cybersecurity research needs adjustable ways to detect ransomware across
+sectors. Ransomware attacks are classified into crypto and locker
+subsets based on strategies used; deep learning algorithms provide a
+promising solution to address these complexities regarding their
+detection across platforms including discerning malware traffic. As
+such, future studies will look into more sophisticated architectures of
+deep learning in addition to multi-task learning approaches that enhance
+precision and efficiency while reducing reliance on manually engineered
+features. Lastly, the survey emphasizes machine learning solutions
+against ransomware threats in big data architecture which may affect
+data recovery and system integrity problems. Lastly, this study
+illustrates how at its early stage but growing importance leveraging
+intelligent algorithms like those related to deep learning or big data
+analytics can improve the effectiveness of ransomware-detecting
+strategies. The inclusion of deep learning algorithms into the domain of
+cybersecurity has transformed threat detection and response mechanisms
+creating strong ways to fight dynamic cyber threats. This entails deep
+learning ability to analyze large amounts of data and deduce significant
+patterns a process that is vital in strengthening cyber defenses. The
+process of constant innovation highlights the significance emerging
+technologies have in defending electronic properties and infrastructure
+from attackers.
+
+R\textbf{eferences}
+
+Anwar, S., Ahad, A., Hussain, M., Shayea, I., \& Pires, I. M. (2023).
+Ransomware Detection and Classification using Ensemble Learning: A
+Random Forest Tree Approach. In 2023 10th International Conference on
+Wireless Networks and Mobile Communications (WINCOM) (pp. 1-6).
+Istanbul, Turkiye.
+
+Bertia, A., Xavier, S. B., Kathrine, G. J. W., \& Palmer, G. M. (2022).
+A Study about Detecting Ransomware by Using Different Algorithms. In
+2022 International Conference on Applied Artificial Intelligence and
+Computing (ICAAIC) (pp. 1293-1300). Salem, India.
+
+Chen, Q., \& Bridges, R. A. (2017). Automated Behavioral Analysis of
+Malware: A Case Study of WannaCry Ransomware. In 2017 16th IEEE
+International Conference on Machine Learning and Applications (ICMLA)
+(pp. 454-460). Cancun, Mexico.
+
+Ekta, \& Bansal, U. (2021). A review on ransomware attack. 2021 2nd
+International Conference on Secure Cyber Computing and Communications
+(ICSCCC), 221-226.
+
+Huang, F., Xie, G., \& Xiao, R. (2009). Research on Ensemble Learning.
+In 2009 International Conference on Artificial Intelligence and
+Computational Intelligence (pp. 249-252). Shanghai, China.
+
+Li, Y., Xiong, K., Chin, T., \& Hu, C. (2019). A Machine Learning
+Framework for Domain Generation Algorithm-Based Malware Detection. IEEE
+Access, 7, 32765-32782.
+
+Matloob, F., et al. (2021). Software Defect Prediction Using Ensemble
+Learning: A Systematic Literature Review. IEEE Access, 9, 98754-98771.
+
+Mienye, I. D., \& Sun, Y. (2022). A Survey of Ensemble Learning:
+Concepts, Algorithms, Applications, and Prospects. IEEE Access, 10,
+99129-99149.
+
+Noorbehbahani, F., Rasouli, F., \& Saberi, M. (2019). Analysis of
+Machine Learning Techniques for Ransomware Detection. In 2019 16th
+International ISC (Iranian Society of Cryptology) Conference on
+Information Security and Cryptology (ISCISC) (pp. 128-133). Mashhad,
+Iran.
+
+Santangelo, G. V., Colacino, V. G., \& Marchetti, M. (2021). Analysis,
+prevention and detection of ransomware attacks on Industrial Control
+Systems. In 2021 IEEE 20th International Symposium on Network Computing
+and Applications (NCA) (pp. 1-5). Boston, MA, USA.
+
+Usha, G., Madhavan, P., Cruz, M. V., Vinoth, N. A. S., Veena, \& Nancy,
+M. (2021). Enhanced Ransomware Detection Techniques using Machine
+Learning Algorithms. In 2021 4th International Conference on Computing
+and Communications Technologies (ICCCT) (pp. 52-58). Chennai, India.
+
+Vinayakumar, R., Alazab, M., Soman, K. P., Poornachandran, P., \&
+Venkatraman, S. (2019). Robust Intelligent Malware Detection Using Deep
+Learning. IEEE Access, 7, 46717-46738.
+
+Zhang, C., \& Xu, W. (2017). Neural networks: Efficient implementations
+and applications. In 2017 IEEE 12th International Conference on ASIC
+(ASICON) (pp. 1029-1032). Guiyang, China.

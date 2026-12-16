@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BrainAge-AI | Brain Age Estimation Using Deep Learning</title>
+  <meta name="description" content="BrainAge-AI uses 3D ResNet-18 with Squeeze-and-Excitation attention to estimate biological brain age from structural MRI, enabling early Alzheimer's detection." />
+  <meta name="keywords" content="brain age estimation, deep learning, 3D CNN, MRI, Alzheimer's, neuroimaging, ResNet, attention mechanism" />
+  <meta name="author" content="Mohan Babu University AIML Department" />
+  <meta property="og:title" content="BrainAge-AI — Brain Age Estimation via Deep Learning" />
+  <meta property="og:description" content="Non-invasive brain biological age estimation using 3D ResNet-18 with SE-Attention on structural MRI." />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+<body>
+
+<!-- Alert Bar -->
+<div class="alert-bar" id="alertBar">
+  🧠 <strong>BrainAge-AI v1.0</strong> — Powered by 3D ResNet-18 + SE Attention &nbsp;|&nbsp; IXI Dataset · MAE = <strong>4.15 years</strong> · Pearson r = <strong>0.94</strong>
+</div>
+
+<!-- ====== NAVBAR ====== -->
+<nav id="navbar" role="navigation" aria-label="Main Navigation">
+  <a href="#home" class="nav-logo" id="nav-logo-link">
+    <div class="nav-logo-icon">🧠</div>
+    <span class="nav-logo-text">Brain<span>Age</span>-AI</span>
+  </a>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home" id="nav-home" class="active">Home</a></li>
+    <li><a href="#about" id="nav-about">About</a></li>
+    <li><a href="#features" id="nav-features">Features</a></li>
+    <li><a href="#upload" id="nav-upload">Predict</a></li>
+    <li><a href="#dashboard" id="nav-dashboard">Dashboard</a></li>
+    <li><a href="#research" id="nav-research">Research</a></li>
+    <li><a href="#contact" id="nav-contact">Contact</a></li>
+  </ul>
+
+  <div class="nav-actions">
+    <button class="btn-theme" id="themeToggle" title="Toggle dark/light mode" aria-label="Toggle theme">🌙</button>
+    <a href="#upload" class="btn-primary" id="nav-cta-btn">
+      <span>Analyze MRI</span>
+      <span>→</span>
+    </a>
+    <button class="nav-hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ====== HOME SECTION ====== -->
+<section id="home" aria-label="Hero Section">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-overlay"></div>
+  <div class="container">
+    <div class="hero-content">
+      <!-- Left -->
+      <div class="hero-left">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          AI-Powered Neuroimaging Biomarker
+        </div>
+        <h1 class="hero-title">
+          Estimate Your Brain's<br />
+          <span class="text-gradient">Biological Age</span><br />
+          with Deep Learning
+        </h1>
+        <p class="hero-description">
+          Non-invasive brain age estimation from structural MRI using a 3D ResNet-18 architecture
+          enhanced with Squeeze-and-Excitation attention — enabling early detection of Alzheimer's disease
+          and neurodegenerative conditions.
+        </p>
+        <div class="hero-cta">
+          <a href="#upload" class="btn-primary btn-lg" id="hero-primary-cta">
+            <span>🔬</span> Analyze MRI Scan
+          </a>
+          <a href="#dashboard" class="btn-secondary btn-lg" id="hero-secondary-cta">
+            <span>📊</span> View Dashboard
+          </a>
+        </div>
+        <div class="hero-metrics">
+          <div class="hero-metric">
+            <span class="hero-metric-value">4.15</span>
+            <span class="hero-metric-label">MAE (Years)</span>
+          </div>
+          <div class="hero-metric">
+            <span class="hero-metric-value">0.94</span>
+            <span class="hero-metric-label">Pearson r</span>
+          </div>
+          <div class="hero-metric">
+            <span class="hero-metric-value">600</span>
+            <span class="hero-metric-label">MRI Scans</span>
+          </div>
+          <div class="hero-metric">
+            <span class="hero-metric-value">11M</span>
+            <span class="hero-metric-label">Parameters</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right (Brain Visual) -->
+      <div class="hero-right">
+        <div class="brain-visual-wrapper">
+          <img
+            src="../brainage-web/assets/brain_hero.png"
+            alt="3D Brain Visualization with Neural Network Connections"
+            class="brain-image"
+            id="brainHeroImg"
+            onerror="this.style.display='none'; document.getElementById('brainCanvasFallback').style.display='block';"
+          />
+          <canvas id="brainCanvasFallback" width="480" height="480" style="display:none; border-radius:50%; border:1px solid rgba(108,63,232,0.3);"></canvas>
+          <div class="brain-ring brain-ring-1"></div>
+          <div class="brain-ring brain-ring-2"></div>
+
+          <!-- Floating cards -->
+          <div class="brain-floating-card" aria-label="Brain health indicator">
+            <div class="floating-card-label">Brain Health</div>
+            <div class="floating-card-value" style="color:var(--green)">92%</div>
+          </div>
+          <div class="brain-floating-card" aria-label="Processing indicator">
+            <div class="floating-card-label">Accuracy</div>
+            <div class="floating-card-value" style="color:var(--cyan)">94.2%</div>
+          </div>
+          <div class="brain-floating-card" aria-label="Architecture">
+            <div class="floating-card-label">Architecture</div>
+            <div class="floating-card-value" style="color:var(--violet-light); font-size:0.85rem">ResNet+SE</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div style="position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0.5;animation:float 2.5s ease-in-out infinite;">
+    <span style="font-size:0.75rem;color:var(--text-muted)">Scroll to explore</span>
+    <span style="font-size:1.2rem">↓</span>
+  </div>
+</section>
+
+<!-- ====== ABOUT SECTION ====== -->
+<section id="about" aria-label="About BrainAge-AI">
+  <div class="container">
+    <div class="section-tag reveal">
+      <span class="badge badge-violet">📖 About the Project</span>
+    </div>
+    <h2 class="section-title reveal">Bridging Neuroscience<br />&amp; <span class="text-gradient">Artificial Intelligence</span></h2>
+    <p class="section-subtitle reveal">Fighting the global Alzheimer's epidemic with non-invasive, deep learning-powered neuroimaging biomarkers.</p>
+
+    <div class="about-content">
+      <div class="about-text reveal">
+        <h3 style="font-size:1.2rem;font-weight:700;margin-bottom:1rem;color:var(--violet-light)">The Problem We Solve</h3>
+        <p>Alzheimer's disease, the most common cause of dementia, represents one of the most devastating healthcare crises of our time. Definitive diagnosis often only occurs after significant, irreversible neuronal loss — years after structural brain changes began.</p>
+        <p>The brain's biological age — estimated from structural MRI — can diverge significantly from chronological age. This <strong style="color:var(--cyan)">Brain Age Gap (BAG)</strong> is a powerful, non-invasive biomarker. A positive BAG signals accelerated neurodegeneration, often years before cognitive symptoms appear.</p>
+        <p>BrainAge-AI democratizes this biomarker by delivering it through a lightweight, clinically interpretable deep learning system accessible directly through a web interface.</p>
+
+        <div class="about-stats">
+          <div class="stat-card reveal">
+            <div class="stat-card-value v">55M+</div>
+            <div class="stat-card-label">People with Dementia Worldwide</div>
+          </div>
+          <div class="stat-card reveal reveal-delay-1">
+            <div class="stat-card-value c">4.15 yrs</div>
+            <div class="stat-card-label">Model MAE on IXI Dataset</div>
+          </div>
+          <div class="stat-card reveal reveal-delay-2">
+            <div class="stat-card-value g">0.94</div>
+            <div class="stat-card-label">Pearson Correlation (r)</div>
+          </div>
+          <div class="stat-card reveal reveal-delay-3">
+            <div class="stat-card-value y">20–86</div>
+            <div class="stat-card-label">Subject Age Range (years)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal reveal-delay-2">
+        <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:1.25rem;color:var(--violet-light)">Research Team</h3>
+        <p style="color:var(--text-secondary);font-size:0.85rem;margin-bottom:1.25rem;">Dept. of Artificial Intelligence &amp; Machine Learning<br />Mohan Babu University, Tirupati, Andhra Pradesh, India</p>
+        <div class="team-grid">
+          <div class="team-card">
+            <div class="team-avatar">JA</div>
+            <div class="team-name">Dr. J. Avanija</div>
+            <div class="team-role">Principal Investigator · Dept. AIML</div>
+            <div class="team-email">avans75@yahoo.co.in</div>
+          </div>
+          <div class="team-card">
+            <div class="team-avatar" style="background:linear-gradient(135deg,#00D4FF,#0080FF)">GS</div>
+            <div class="team-name">Gajula SreeTeja</div>
+            <div class="team-role">UG Scholar · AIML</div>
+            <div class="team-email">sreetejagajula@gmail.com</div>
+          </div>
+          <div class="team-card">
+            <div class="team-avatar" style="background:linear-gradient(135deg,#00E5A0,#00A878)">MY</div>
+            <div class="team-name">Molakala Yukthika</div>
+            <div class="team-role">UG Scholar · AIML</div>
+            <div class="team-email">yukthikaravindrareddy@gmail.com</div>
+          </div>
+          <div class="team-card">
+            <div class="team-avatar" style="background:linear-gradient(135deg,#FFD166,#FF9A00)">KB</div>
+            <div class="team-name">Kurapati Bhavya Sree</div>
+            <div class="team-role">UG Scholar · AIML</div>
+            <div class="team-email">bhavyasree9546@gmail.com</div>
+          </div>
+          <div class="team-card" style="grid-column:1/-1">
+            <div class="team-avatar" style="background:linear-gradient(135deg,#FF4D6A,#C31432)">KM</div>
+            <div class="team-name">KS Manas Kumar</div>
+            <div class="team-role">UG Scholar · AIML</div>
+            <div class="team-email">manaskumark2005@gmail.com</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FEATURES SECTION ====== -->
+<section id="features" aria-label="Features and Capabilities">
+  <div class="container">
+    <div class="section-tag reveal">
+      <span class="badge badge-cyan">⚡ Core Features</span>
+    </div>
+    <h2 class="section-title reveal">What Makes <span class="text-gradient">BrainAge-AI</span> Powerful</h2>
+    <p class="section-subtitle reveal">Six pillars of technical innovation that drive state-of-the-art brain age prediction accuracy.</p>
+
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon">🏗️</div>
+        <h3 class="feature-title">3D ResNet-18 Backbone</h3>
+        <p class="feature-desc">Four residual stages with 3D convolutions (64→128→256→512 filters) process complete volumetric MRI data, capturing spatial brain aging patterns across all three dimensions without information loss.</p>
+        <div class="feature-metric">18 layers · 11M parameters · 4 residual stages</div>
+      </div>
+
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="feature-icon">🎯</div>
+        <h3 class="feature-title">SE-Attention Mechanism</h3>
+        <p class="feature-desc">Squeeze-and-Excitation blocks recalibrate channel-wise features after each residual block, enabling the network to automatically focus on age-informative brain regions like the hippocampus and ventricles.</p>
+        <div class="feature-metric">Reduction ratio r=16 · Channel-wise recalibration</div>
+      </div>
+
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feature-icon">🔬</div>
+        <h3 class="feature-title">Rigorous Preprocessing</h3>
+        <p class="feature-desc">Automated pipeline: FSL reorientation to MNI152 space → HD-BET skull stripping → Bias field correction → Z-score normalization. Ensures scanner-invariant, clean input distributions.</p>
+        <div class="feature-metric">HD-BET · FLIRT registration · Z-score normalization</div>
+      </div>
+
+      <div class="feature-card reveal">
+        <div class="feature-icon">📊</div>
+        <h3 class="feature-title">State-of-the-Art Performance</h3>
+        <p class="feature-desc">Achieves MAE of 4.15 years on 60 held-out IXI test scans, outperforming GPR (5.82), basic 3D CNN (4.95), and ResNet-18 without attention (4.30). Pearson correlation r=0.94.</p>
+        <div class="feature-metric">MAE 4.15 yrs · RMSE 5.28 · r=0.94</div>
+      </div>
+
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="feature-icon">🧬</div>
+        <h3 class="feature-title">Brain Age Gap (BAG) Index</h3>
+        <p class="feature-desc">Computes BAG = Predicted Age − Chronological Age. Positive BAG signals accelerated neurodegeneration and elevated Alzheimer's risk. Negative BAG indicates neuroprotection and cognitive reserve.</p>
+        <div class="feature-metric">BAG = Predicted − Chronological age</div>
+      </div>
+
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feature-icon">⚡</div>
+        <h3 class="feature-title">Hardware-Optimized Training</h3>
+        <p class="feature-desc">Automatic Mixed Precision (AMP) with float16 convolutions halves VRAM usage. Gradient accumulation over 4 sub-batches enables effective batch training on single-GPU setups (RTX 3090, 24GB).</p>
+        <div class="feature-metric">AMP float16 · Gradient accumulation · 30% faster</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== UPLOAD / PREDICT SECTION ====== -->
+<section id="upload" aria-label="MRI Upload and Prediction">
+  <div class="container">
+    <div class="section-tag reveal">
+      <span class="badge badge-violet">🔬 Brain Age Prediction</span>
+    </div>
+    <h2 class="section-title reveal">Upload MRI &amp; <span class="text-gradient">Get Prediction</span></h2>
+    <p class="section-subtitle reveal">Upload a structural MRI scan or use our demo mode to explore the prediction pipeline.</p>
+
+    <div class="upload-layout">
+      <!-- Left: Upload Zone + Form -->
+      <div>
+        <!-- Upload Zone -->
+        <div class="upload-zone reveal" id="uploadZone" role="button" tabindex="0" aria-label="Upload NIfTI MRI file">
+          <label for="mriFileInput" style="cursor:pointer;display:block;">
+            <div class="upload-zone-icon">🧠</div>
+            <div class="upload-zone-title">Drop NIfTI File Here</div>
+            <div class="upload-zone-subtitle">Supports .nii, .nii.gz formats &nbsp;|&nbsp; or click to browse</div>
+            <input type="file" id="mriFileInput" accept=".nii,.nii.gz,.gz" />
+            <div id="uploadFileName" style="margin-top:1rem;font-size:0.85rem;color:var(--cyan);font-family:var(--font-mono);display:none;"></div>
+          </label>
+        </div>
+
+        <!-- Form -->
+        <form class="upload-form reveal reveal-delay-1" id="predictForm" novalidate style="margin-top:1.5rem;">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="patientName">Patient Name</label>
+              <input class="form-input" type="text" id="patientName" placeholder="e.g. John Doe" autocomplete="name" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="chronologicalAge">Chronological Age</label>
+              <input class="form-input" type="number" id="chronologicalAge" placeholder="e.g. 65" min="18" max="100" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="gender">Gender</label>
+              <select class="form-select" id="gender">
+                <option value="">— Select —</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="scannerType">Scanner Type</label>
+              <select class="form-select" id="scannerType">
+                <option value="">— Select —</option>
+                <option value="philips-3t">Philips 3T</option>
+                <option value="philips-1t">Philips 1.5T</option>
+                <option value="siemens-3t">Siemens 3T</option>
+                <option value="ge-1t">GE 1.5T</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Hidden flag set by upload zone JS -->
+          <input type="hidden" id="hasFileHidden" value="false" />
+
+          <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+            <button type="submit" class="btn-primary" id="predictBtn" style="flex:1;padding:14px;font-size:1rem;justify-content:center;">
+              🧠 Predict Brain Age
+            </button>
+            <button type="button" class="demo-btn" id="demoBtn" style="flex:1;">
+              🎲 Load Demo Patient
+            </button>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="progress-bar-container" id="progressContainer">
+            <div class="progress-bar-label">
+              <span id="progressLabel">Preprocessing MRI...</span>
+              <span id="progressPct">0%</span>
+            </div>
+            <div class="progress-bar-track">
+              <div class="progress-bar-fill" id="progressFill"></div>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Right: Results -->
+      <div>
+        <!-- Placeholder -->
+        <div id="resultsPlaceholder" style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--bg-card);border:1px dashed var(--border-glass);border-radius:var(--radius-lg);padding:3rem;text-align:center;">
+          <div style="font-size:3.5rem;margin-bottom:1rem;opacity:0.3;">📋</div>
+          <div style="color:var(--text-muted);font-size:0.9rem;">Prediction results will appear here.<br />Upload an MRI or load a demo patient.</div>
+        </div>
+
+        <!-- Result Card (hidden until prediction) -->
+        <div class="result-card" id="resultCard">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+            <h3 style="font-size:1rem;font-weight:700;">Prediction Results</h3>
+            <span class="badge badge-green">✓ Complete</span>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem;">
+            <div style="text-align:center;padding:1rem;background:rgba(108,63,232,0.06);border-radius:var(--radius-md);border:1px solid rgba(108,63,232,0.2);">
+              <div class="result-heading">Predicted Brain Age</div>
+              <div class="result-value predicted" id="predictedAgeDisplay">—</div>
+              <div style="font-size:0.8rem;color:var(--text-muted);margin-top:4px;">years</div>
+            </div>
+            <div style="text-align:center;padding:1rem;background:rgba(0,212,255,0.06);border-radius:var(--radius-md);border:1px solid rgba(0,212,255,0.2);">
+              <div class="result-heading">Chronological Age</div>
+              <div class="result-value actual" id="chronologicalAgeDisplay">—</div>
+              <div style="font-size:0.8rem;color:var(--text-muted);margin-top:4px;">years</div>
+            </div>
+          </div>
+
+          <!-- BAG Indicator -->
+          <div class="bag-indicator" id="bagIndicator">
+            <div class="bag-icon" id="bagIcon">🟢</div>
+            <div>
+              <div class="bag-label">Brain Age Gap (BAG)</div>
+              <div class="bag-value" id="bagValue">+0.0 years</div>
+              <div style="font-size:0.8rem;color:var(--text-muted);margin-top:2px;" id="bagInterpretation">—</div>
+            </div>
+          </div>
+
+          <!-- Extra metrics from backend -->
+          <div style="margin-top:1.25rem;display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+            <div style="padding:0.85rem;background:rgba(108,63,232,0.07);border-radius:10px;border:1px solid rgba(108,63,232,0.18);">
+              <div style="font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em;">95% Confidence&nbsp;Interval</div>
+              <div id="confidenceInterval" style="font-family:var(--font-mono);font-weight:700;color:var(--cyan);margin-top:4px;">—</div>
+            </div>
+            <div style="padding:0.85rem;background:rgba(0,229,160,0.07);border-radius:10px;border:1px solid rgba(0,229,160,0.18);">
+              <div style="font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em;">Risk Level</div>
+              <div id="riskLevel" style="font-family:var(--font-mono);font-weight:700;margin-top:4px;">—</div>
+            </div>
+          </div>
+
+          <!-- Attention regions -->
+          <div style="margin-top:1.25rem;">
+            <div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:0.5rem;">🎯 Salient Brain Regions (SE-Attention)</div>
+            <div id="attentionRegions" style="line-height:2;">—</div>
+          </div>
+
+          <!-- Pipeline steps -->
+          <details style="margin-top:1.25rem;">
+            <summary style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em;cursor:pointer;user-select:none;">⚙️ Pipeline Execution Log &nbsp;<span id="totalTime" style="color:var(--cyan);"></span></summary>
+            <div id="pipelineSteps" style="margin-top:0.75rem;"></div>
+          </details>
+
+          <!-- Model info -->
+          <div style="margin-top:1.25rem;">
+            <div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px;">Model Info</div>
+            <div class="metric-row"><span class="metric-row-label">Architecture</span><span class="metric-row-value">3D ResNet-18 + SE</span></div>
+            <div class="metric-row"><span class="metric-row-label">Expected MAE</span><span class="metric-row-value">±4.15 years</span></div>
+            <div class="metric-row"><span class="metric-row-label">Pearson r</span><span class="metric-row-value">0.94</span></div>
+            <div class="metric-row"><span class="metric-row-label">Dataset</span><span class="metric-row-value">IXI (N=580)</span></div>
+          </div>
+
+          <div style="display:flex;gap:0.75rem;margin-top:1.5rem;">
+            <button class="btn-secondary" style="flex:1;justify-content:center;" id="downloadReportBtn">📥 Download Report</button>
+            <a href="#dashboard" class="btn-secondary" style="flex:1;justify-content:center;">📊 Dashboard</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== DASHBOARD SECTION ====== -->
+<section id="dashboard" aria-label="Analytics Dashboard">
+  <div class="container">
+    <div class="section-tag reveal">
+      <span class="badge badge-cyan">📊 Analytics Dashboard</span>
+    </div>
+    <h2 class="section-title reveal">Model <span class="text-gradient">Performance</span> Dashboard</h2>
+    <p class="section-subtitle reveal">Comprehensive visualization of model accuracy, benchmark comparisons, and dataset statistics.</p>
+
+    <!-- Top row: Scatter + Sidebar -->
+    <div class="dashboard-grid" style="margin-top:3rem;">
+      <!-- Scatter Chart -->
+      <div class="chart-card reveal">
+        <div class="chart-card-header">
+          <div>
+            <div class="chart-card-title">Predicted vs. True Age</div>
+            <div class="chart-card-subtitle">Test set (N=60) · r=0.94 · MAE=4.15 years</div>
+          </div>
+          <span class="badge badge-green">r² = 0.92</span>
+        </div>
+        <div class="chart-container">
+          <canvas id="scatterChart" aria-label="Scatter plot of predicted vs true brain age"></canvas>
+        </div>
+      </div>
+
+      <!-- Sidebar metrics -->
+      <div class="dashboard-side">
+        <div class="gauge-card reveal reveal-delay-1">
+          <div class="chart-card-title" style="margin-bottom:1rem;">Brain Health Score</div>
+          <div class="mini-gauge">
+            <svg class="mini-gauge-svg" viewBox="0 0 140 85">
+              <!-- Background arc -->
+              <path d="M 15 75 A 55 55 0 0 1 125 75" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="12" stroke-linecap="round"/>
+              <!-- Score arc (animated) -->
+              <path id="gaugeArc" d="M 15 75 A 55 55 0 0 1 125 75" fill="none" stroke="url(#gaugeGrad)" stroke-width="12" stroke-linecap="round"
+                    stroke-dasharray="172" stroke-dashoffset="35"/>
+              <defs>
+                <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#6C3FE8"/>
+                  <stop offset="100%" stop-color="#00D4FF"/>
+                </linearGradient>
+              </defs>
+              <text x="70" y="70" text-anchor="middle" fill="#F0F4FF" font-size="20" font-weight="800" font-family="JetBrains Mono">92</text>
+            </svg>
+          </div>
+          <div style="font-size:0.8rem;color:var(--text-muted)">Based on latest prediction result</div>
+        </div>
+
+        <div class="chart-card reveal reveal-delay-2">
+          <div class="chart-card-title" style="margin-bottom:1rem;">Key Metrics</div>
+          <div class="metric-row">
+            <span class="metric-row-label">MAE (Ours)</span>
+            <span class="metric-row-value" style="color:var(--green)">4.15 yrs</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-row-label">RMSE (Ours)</span>
+            <span class="metric-row-value">5.28</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-row-label">GPR Baseline MAE</span>
+            <span class="metric-row-value" style="color:var(--red)">5.82 yrs</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-row-label">Improvement over GPR</span>
+            <span class="metric-row-value" style="color:var(--green)">−28.7%</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-row-label">Training Epochs</span>
+            <span class="metric-row-value">100</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom row -->
+    <div class="dashboard-bottom">
+      <!-- Bar chart: Model comparison -->
+      <div class="chart-card reveal">
+        <div class="chart-card-header">
+          <div>
+            <div class="chart-card-title">Model Comparison (MAE)</div>
+            <div class="chart-card-subtitle">Lower is better · years error</div>
+          </div>
+        </div>
+        <div class="chart-container" style="height:220px;">
+          <canvas id="barChart" aria-label="Bar chart comparing model performance"></canvas>
+        </div>
+      </div>
+
+      <!-- Dataset demographics -->
+      <div class="chart-card reveal reveal-delay-1">
+        <div class="chart-card-header">
+          <div>
+            <div class="chart-card-title">IXI Dataset Distribution</div>
+            <div class="chart-card-subtitle">Age groups (N=580)</div>
+          </div>
+        </div>
+        <div class="chart-container" style="height:220px;">
+          <canvas id="doughnutChart" aria-label="Dataset age distribution pie chart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Prediction History Table (visible when backend is online) -->
+    <div class="chart-card reveal" style="margin-top:1.5rem;" id="historySection">
+      <div class="chart-card-header">
+        <div>
+          <div class="chart-card-title">Recent Predictions</div>
+          <div class="chart-card-subtitle">Live history from backend API</div>
+        </div>
+        <span class="badge badge-cyan" id="histBadgeCount">0 records</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.25rem;">
+        <div class="stat-card"><div class="stat-card-value c" id="histMeanBag">—</div><div class="stat-card-label">Mean BAG</div></div>
+        <div class="stat-card"><div class="stat-card-value v" id="histMeanAge">—</div><div class="stat-card-label">Mean Age</div></div>
+        <div class="stat-card"><div class="stat-card-value g" id="histMeanScore">—</div><div class="stat-card-label">Mean Score</div></div>
+        <div class="stat-card"><div class="stat-card-value y" id="histTotalCount">0</div><div class="stat-card-label">Total Predictions</div></div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="lit-table" style="font-size:0.8rem;">
+          <thead><tr><th>Date</th><th>Patient</th><th>Age</th><th>Pred. Age</th><th>BAG</th><th>Risk</th></tr></thead>
+          <tbody id="historyTableBody"><tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:2rem;">Run a prediction or start the backend to see history.</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Training Loss Chart -->
+    <div class="chart-card reveal" style="margin-top:1.5rem;">
+      <div class="chart-card-header">
+        <div>
+          <div class="chart-card-title">Training &amp; Validation Loss Curves</div>
+          <div class="chart-card-subtitle">MAE over 100 epochs · LR=1e-3 · Adam optimizer · AMP enabled</div>
+        </div>
+        <span class="badge badge-violet">L1 Loss</span>
+      </div>
+      <div class="chart-container" style="height:200px;">
+        <canvas id="lossChart" aria-label="Training and validation loss curves"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== RESEARCH SECTION ====== -->
+<section id="research" aria-label="Research Papers">
+  <div class="container">
+    <div class="section-tag reveal">
+      <span class="badge badge-violet">📄 Research Publications</span>
+    </div>
+    <h2 class="section-title reveal">Published <span class="text-gradient">Research</span></h2>
+    <p class="section-subtitle reveal">Academic contributions from the Mohan Babu University AIML team on brain age estimation.</p>
+
+    <!-- Tabs -->
+    <div class="research-tabs reveal" role="tablist">
+      <button class="research-tab active" id="tab-papers" role="tab" aria-selected="true" aria-controls="panel-papers" onclick="switchTab('papers')">📜 Our Papers</button>
+      <button class="research-tab" id="tab-literature" role="tab" aria-selected="false" aria-controls="panel-literature" onclick="switchTab('literature')">📚 Literature (2022–2025)</button>
+      <button class="research-tab" id="tab-arch" role="tab" aria-selected="false" aria-controls="panel-arch" onclick="switchTab('arch')">🏗️ Architecture</button>
+    </div>
+
+    <!-- Panel: Our Papers -->
+    <div class="research-panel active" id="panel-papers" role="tabpanel" aria-labelledby="tab-papers">
+      <div class="paper-card">
+        <div class="paper-type" style="color:var(--violet-light)">📘 Book Chapter</div>
+        <h3 class="paper-title">Brain Age Estimation Using Convolutional Neural Network</h3>
+        <div class="paper-authors">Dr. J. Avanija · Gajula SreeTeja · Molakala Yukthika · Kurapati Bhavya Sree · KS Manas Kumar</div>
+        <div class="paper-venue">Dept. of AIML, Mohan Babu University, Tirupati, A.P, India</div>
+        <div class="paper-abstract">This book chapter details the development of a comprehensive deep learning framework for brain age estimation using 3D ResNet-18 enhanced with Squeeze-and-Excitation attention. The work covers biological aging mechanisms, MRI physics, complete methodology, implementation in PyTorch, and evaluation on the IXI dataset (MAE=4.15 years, r=0.94). Includes Python code, glossary, and 20 references from 2022–2025.</div>
+      </div>
+
+      <div class="paper-card">
+        <div class="paper-type" style="color:var(--cyan)">📄 IEEE Review Paper</div>
+        <h3 class="paper-title">Brain Age Estimation Using Convolutional Neural Network — A Comprehensive Review</h3>
+        <div class="paper-authors">Dr. J. Avanija · Gajula SreeTeja · Molakala Yukthika · Kurapati Bhavya Sree · KS Manas Kumar</div>
+        <div class="paper-venue">IEEE Conference Format · IEEEtran · Mohan Babu University</div>
+        <div class="paper-abstract">A comprehensive IEEE-format review paper covering the full landscape of brain age estimation from 2022–2025. Reviews 10 key methods (GPR, Transfer Learning, GANs, Federated Learning, Multi-modal fusion, Quantization, Ethics). Presents the complete system architecture, SE-attention formulation, and discusses hardware acceleration, ethical AI, and future directions including longitudinal modeling and multi-modal fusion.</div>
+      </div>
+
+      <div class="paper-card">
+        <div class="paper-type" style="color:var(--green)">🔧 IEEE Implementation Paper</div>
+        <h3 class="paper-title">Brain Age Estimation Using Convolutional Neural Network — Implementation Details</h3>
+        <div class="paper-authors">Dr. J. Avanija · Gajula SreeTeja · Molakala Yukthika · Kurapati Bhavya Sree · KS Manas Kumar</div>
+        <div class="paper-venue">IEEE Conference Format · IEEEtran · Mohan Babu University</div>
+        <div class="paper-abstract">A detailed implementation paper focusing on the technical realization of the brain age estimation system. Includes PyTorch code for the 3D ResidualBlock, data augmentation strategy (random rotation ±10°, flipping, intensity shift), hyperparameter grid search (LR × batch size), IXI dataset demographics table, and experimental environment (RTX 3090, Python 3.8, PyTorch 1.12, MONAI, Nibabel).</div>
+      </div>
+    </div>
+
+    <!-- Panel: Literature -->
+    <div class="research-panel" id="panel-literature" role="tabpanel" aria-labelledby="tab-literature">
+      <div style="overflow-x:auto;">
+        <table class="lit-table">
+          <thead>
+            <tr>
+              <th>Author (Year)</th>
+              <th>Method</th>
+              <th>Dataset</th>
+              <th>Key Contribution</th>
+            </tr>
+          </thead>
+          <tbody id="litTableBody">
+            <tr><td>Zhou et al. (2022)</td><td>GPR vs DL</td><td>Multi-site (N=2000)</td><td>DL outperforms GPR on large-scale data; scalability benchmarked.</td></tr>
+            <tr><td>Davis (2023)</td><td>Transfer Learning</td><td>Small cohort (N=300)</td><td>Pre-training on UK Biobank reduces MAE by 1.2 years.</td></tr>
+            <tr><td>Taylor et al. (2023)</td><td>GANs</td><td>Synthetic</td><td>3D GAN augmentation improves robustness for underrepresented age groups.</td></tr>
+            <tr><td>Zhang (2024)</td><td>Dual-Attention CNN</td><td>Multi-site</td><td>Spatial + channel attention outperforms standard ResNet.</td></tr>
+            <tr><td>Li &amp; Yang (2023)</td><td>Multi-modal CNN</td><td>sMRI + DTI</td><td>Fused sMRI and DTI achieves MAE ~3.8 years, 15% reduction.</td></tr>
+            <tr><td>Gupta et al. (2023)</td><td>Federated Learning</td><td>Distributed</td><td>Privacy-preserving training across institutions.</td></tr>
+            <tr><td>Martinez (2022)</td><td>HD-BET</td><td>Public Benchmarks</td><td>Deep learning skull stripping as new gold standard.</td></tr>
+            <tr><td>Xu et al. (2024)</td><td>Custom Loss</td><td>UK Biobank</td><td>Novel loss reducing regression-to-the-mean bias.</td></tr>
+            <tr><td>Wilson (2023)</td><td>Cloud Architecture</td><td>Simulated</td><td>Docker/Kubernetes containerized deployment for scalable MRI analysis.</td></tr>
+            <tr><td>Anderson (2024)</td><td>Quantized CNN</td><td>Edge Devices</td><td>3D CNN compression for portable scanners.</td></tr>
+            <tr><td>Thomas et al. (2025)</td><td>Ethics Review</td><td>General</td><td>Algorithmic bias, fairness, and diverse cohort requirements.</td></tr>
+            <tr><td>Smith et al. (2024)</td><td>DL Review</td><td>Neuroimaging</td><td>Comprehensive survey of deep learning in neuroimaging.</td></tr>
+            <tr><td>Johnson &amp; Lee (2022)</td><td>3D ResNet</td><td>NeuroImage</td><td>3D ResNet for brain age estimation benchmark.</td></tr>
+            <tr><td>Wang et al. (2023)</td><td>BAG Biomarker</td><td>Multi-cohort</td><td>Brain Age Gap as Alzheimer's early detection tool.</td></tr>
+            <tr><td>Garcia et al. (2023)</td><td>Transformers</td><td>Multi-modal</td><td>Vision Transformer for medical image analysis.</td></tr>
+            <tr><td>Patel et al. (2023)</td><td>XAI</td><td>Explainability</td><td>Explainable AI for brain aging — saliency maps.</td></tr>
+            <tr><td>Kim &amp; Park (2022)</td><td>Longitudinal</td><td>Multi-scan</td><td>Longitudinal brain morphology analysis.</td></tr>
+            <tr><td>Lopez et al. (2023)</td><td>Augmentation</td><td>3D MRI</td><td>Data augmentation strategies for 3D MRI.</td></tr>
+            <tr><td>Singh et al. (2023)</td><td>Biomarker</td><td>Lancet DH</td><td>Brain age as cognitive decline biomarker.</td></tr>
+            <tr><td>Chen (2024)</td><td>Robustness</td><td>Med Image Anal</td><td>Robustness of DL models in clinical MRI.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Panel: Architecture -->
+    <div class="research-panel" id="panel-arch" role="tabpanel" aria-labelledby="tab-arch">
+      <div class="arch-diagram">
+        <h3 style="font-size:1rem;font-weight:700;margin-bottom:0.75rem;text-align:center;color:var(--violet-light)">3D ResNet-18 + SE Attention Pipeline</h3>
+        <p style="text-align:center;font-size:0.85rem;color:var(--text-muted);margin-bottom:2rem;">End-to-end processing from raw MRI to biological age prediction</p>
+
+        <div class="arch-flow">
+          <div class="arch-step">
+            <div class="arch-step-box" style="border-color:rgba(0,212,255,0.4);">🧠 Raw NIfTI<br/><small style="font-size:0.7rem;color:var(--text-muted)">128³ voxels</small></div>
+            <div class="arch-step-label">Input</div>
+          </div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-step">
+            <div class="arch-step-box">🔧 Preprocessing<br/><small style="font-size:0.7rem;color:var(--text-muted)">HD-BET · Z-score</small></div>
+            <div class="arch-step-label">Preprocessing</div>
+          </div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-step">
+            <div class="arch-step-box">🔳 Conv3D 7×7<br/><small style="font-size:0.7rem;color:var(--text-muted)">64ch · stride 2</small></div>
+            <div class="arch-step-label">Initial Conv</div>
+          </div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-step">
+            <div class="arch-step-box" style="border-color:rgba(108,63,232,0.4);">🔁 Stage 1–4<br/><small style="font-size:0.7rem;color:var(--text-muted)">Residual + SE</small></div>
+            <div class="arch-step-label">SE-ResBlocks</div>
+          </div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-step">
+            <div class="arch-step-box">📉 GAP<br/><small style="font-size:0.7rem;color:var(--text-muted)">Global Avg Pool</small></div>
+            <div class="arch-step-label">Pooling</div>
+          </div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-step">
+            <div class="arch-step-box">🔗 FC Layers<br/><small style="font-size:0.7rem;color:var(--text-muted)">512→256→1</small></div>
+            <div class="arch-step-label">Regression</div>
+          </div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-step">
+            <div class="arch-step-box" style="border-color:rgba(0,229,160,0.4);">✅ Brain Age<br/><small style="font-size:0.7rem;color:var(--text-muted)">Scalar (years)</small></div>
+            <div class="arch-step-label">Output</div>
+          </div>
+        </div>
+
+        <div style="margin-top:2rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center;">
+          <div style="padding:1rem;background:rgba(108,63,232,0.08);border-radius:10px;border:1px solid rgba(108,63,232,0.2);">
+            <div style="font-size:1.2rem;font-weight:800;font-family:var(--font-mono);color:var(--violet-light)">Stage 1</div>
+            <div style="font-size:0.75rem;color:var(--text-muted)">64 filters · 32³</div>
+          </div>
+          <div style="padding:1rem;background:rgba(0,212,255,0.08);border-radius:10px;border:1px solid rgba(0,212,255,0.2);">
+            <div style="font-size:1.2rem;font-weight:800;font-family:var(--font-mono);color:var(--cyan)">Stage 2</div>
+            <div style="font-size:0.75rem;color:var(--text-muted)">128 filters · 16³</div>
+          </div>
+          <div style="padding:1rem;background:rgba(0,229,160,0.08);border-radius:10px;border:1px solid rgba(0,229,160,0.2);">
+            <div style="font-size:1.2rem;font-weight:800;font-family:var(--font-mono);color:var(--green)">Stage 3</div>
+            <div style="font-size:0.75rem;color:var(--text-muted)">256 filters · 8³</div>
+          </div>
+          <div style="padding:1rem;background:rgba(255,209,102,0.08);border-radius:10px;border:1px solid rgba(255,209,102,0.2);">
+            <div style="font-size:1.2rem;font-weight:800;font-family:var(--font-mono);color:var(--yellow)">Stage 4</div>
+            <div style="font-size:0.75rem;color:var(--text-muted)">512 filters · 4³</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CONTACT SECTION ====== -->
+<section id="contact" aria-label="Contact and Support">
+  <div class="container">
+    <div class="section-tag reveal">
+      <span class="badge badge-cyan">📬 Get in Touch</span>
+    </div>
+    <h2 class="section-title reveal">Contact &amp; <span class="text-gradient">Support</span></h2>
+    <p class="section-subtitle reveal">Reach out for collaborations, clinical inquiries, or technical support.</p>
+
+    <div class="contact-layout">
+      <!-- Form -->
+      <form class="contact-form reveal" id="contactForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="contactName">Full Name *</label>
+          <input class="form-input" type="text" id="contactName" placeholder="Dr. Jane Smith" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="contactEmail">Email Address *</label>
+          <input class="form-input" type="email" id="contactEmail" placeholder="jane@hospital.edu" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="contactSubject">Subject</label>
+          <select class="form-select" id="contactSubject">
+            <option value="">— Select Subject —</option>
+            <option value="collab">Research Collaboration</option>
+            <option value="clinical">Clinical Integration</option>
+            <option value="technical">Technical Support</option>
+            <option value="data">Dataset Access</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="contactMessage">Message *</label>
+          <textarea class="form-textarea" id="contactMessage" placeholder="Describe your inquiry..." required></textarea>
+        </div>
+        <button type="submit" class="btn-primary" id="contactSubmitBtn" style="justify-content:center;padding:14px;">
+          📨 Send Message
+        </button>
+      </form>
+
+      <!-- Contact info -->
+      <div class="contact-info reveal reveal-delay-1">
+        <div class="contact-info-card">
+          <div class="contact-info-icon">🏛️</div>
+          <div>
+            <div class="contact-info-title">Institution</div>
+            <div class="contact-info-text">Mohan Babu University<br />Dept. of AI &amp; Machine Learning<br />Tirupati, Andhra Pradesh, India — 517 102</div>
+          </div>
+        </div>
+        <div class="contact-info-card">
+          <div class="contact-info-icon">📧</div>
+          <div>
+            <div class="contact-info-title">Principal Investigator</div>
+            <div class="contact-info-text">Dr. J. Avanija<br /><a href="mailto:avans75@yahoo.co.in" style="color:var(--cyan)">avans75@yahoo.co.in</a></div>
+          </div>
+        </div>
+        <div class="contact-info-card">
+          <div class="contact-info-icon">🔬</div>
+          <div>
+            <div class="contact-info-title">Research Domain</div>
+            <div class="contact-info-text">Artificial Intelligence · Machine Learning<br />Medical Imaging · Neuroimaging<br />Brain Age Estimation · Alzheimer's Detection</div>
+          </div>
+        </div>
+        <div class="contact-info-card">
+          <div class="contact-info-icon">📋</div>
+          <div>
+            <div class="contact-info-title">Publications</div>
+            <div class="contact-info-text">Book Chapter · IEEE Review Paper<br />IEEE Implementation Paper<br />All on Brain Age Estimation via CNN</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FOOTER ====== -->
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <div>
+        <a href="#home" class="nav-logo" style="margin-bottom:1rem;display:inline-flex;">
+          <div class="nav-logo-icon">🧠</div>
+          <span class="nav-logo-text">Brain<span>Age</span>-AI</span>
+        </a>
+        <p class="footer-brand-desc">
+          A deep learning platform for non-invasive biological brain age estimation from structural MRI.
+          Built by the AIML department at Mohan Babu University, Tirupati, India.
+        </p>
+      </div>
+      <div>
+        <div class="footer-heading">Navigation</div>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#upload">Predict</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Resources</div>
+        <ul class="footer-links">
+          <li><a href="#dashboard">Dashboard</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#research" onclick="switchTab('literature')">Literature</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Technology</div>
+        <ul class="footer-links">
+          <li><a href="#features">3D ResNet-18</a></li>
+          <li><a href="#features">SE Attention</a></li>
+          <li><a href="#research" onclick="switchTab('arch')">Architecture</a></li>
+          <li><a href="#upload">IXI Dataset</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2025 BrainAge-AI · Dept. of AIML, Mohan Babu University, Tirupati, A.P., India</span>
+      <span>Built with 🧠 PyTorch · 3D ResNet-18 · SE Attention · MAE = 4.15 years</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast Notification -->
+<div class="toast" id="toastNotification" role="status" aria-live="polite">
+  <span>✅</span>
+  <span id="toastMessage">Message sent successfully!</span>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

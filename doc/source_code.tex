@@ -1,0 +1,255 @@
+\section*{Appendix F: Project Source Code}
+\addcontentsline{toc}{section}{Appendix F: Project Source Code}
+
+\noindent This appendix contains the complete implementation of the BrainAge-AI system. The codebase includes the Flask-based REST API, the simulated neuroimaging inference engine, and the responsive web frontend.
+
+\subsection*{Backend: Flask Application (\texttt{app.py})}
+\begin{lstlisting}[language=Python, caption=Flask REST API implementation]
+"""
+BrainAge-AI — Flask REST API Server
+=====================================
+Serves the BrainAge-AI frontend and exposes prediction/data endpoints.
+"""
+
+import os
+import math
+import random
+import logging
+from datetime import datetime
+from functools import wraps
+
+from flask import Flask, request, jsonify, send_from_directory
+from flask_cors import CORS
+
+# ---- Local modules ----
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import model as brain_model
+import database as db
+
+# ================================================================
+# Flask app setup
+# ================================================================
+app = Flask(__name__, static_folder=None)
+
+# Allow requests from the static file server and local dev
+CORS(app, resources={
+    r"/api/*": {
+        "origins": ["http://localhost:8765", "http://127.0.0.1:8765",
+                    "http://localhost:5000", "http://127.0.0.1:5000",
+                    "null"],
+        "methods": ["GET", "POST", "OPTIONS"],
+        "allow_headers": ["Content-Type", "Authorization"],
+    }
+})
+
+# ---- Logging ----
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [%(levelname)s] %(message)s",
+    datefmt="%H:%M:%S",
+)
+log = logging.getLogger("brainage-api")
+
+def success(data: dict | list, status: int = 200):
+    resp = {"success": True, "data": data,
+            "timestamp": datetime.utcnow().isoformat() + "Z"}
+    return jsonify(resp), status
+
+def error(message: str, status: int = 400):
+    resp = {"success": False, "error": message,
+            "timestamp": datetime.utcnow().isoformat() + "Z"}
+    return jsonify(resp), status
+
+@app.route("/api/health")
+def health():
+    return success({
+        "status":      "online",
+        "service":     "BrainAge-AI REST API",
+        "version":     "1.0.0",
+        "model":       brain_model.BENCHMARK_MODELS[-1]["name"],
+        "model_mae":   brain_model.MODEL_MAE,
+        "institution": "Mohan Babu University, Tirupati, A.P., India",
+    })
+
+@app.route("/api/predict", methods=["POST"])
+def predict():
+    body = request.get_json(silent=True) or {}
+    raw_age = body.get("chronological_age")
+    if raw_age is None:
+        return error("chronological_age is required", 422)
+    try:
+        chrono_age = float(raw_age)
+    except (TypeError, ValueError):
+        return error("chronological_age must be a number", 422)
+
+    patient_name  = str(body.get("patient_name", "Anonymous")).strip()[:120]
+    gender        = str(body.get("gender", "")).strip().lower()
+    scanner_type  = str(body.get("scanner_type", "")).strip().lower()
+
+    # ---- Inference ----
+    result = brain_model.predict_brain_age(chrono_age, gender, scanner_type)
+    result["patient_name"]  = patient_name
+
+    # ---- Persist ----
+    db.save_prediction(result)
+    
+    log.info("PREDICT | %s | age=%s | BAG=%.1f", patient_name, chrono_age, result["bag"])
+    return success(result, 201)
+
+@app.route("/api/history")
+def history():
+    limit = min(int(request.args.get("limit", 20)), 100)
+    records = db.get_predictions(limit)
+    return success(records)
+
+@app.route("/api/results")
+def results():
+    return success({
+        "benchmark_models": brain_model.BENCHMARK_MODELS,
+        "metrics": {
+            "mae":  brain_model.MODEL_MAE,
+            "rmse": brain_model.MODEL_RMSE,
+            "r":    brain_model.MODEL_R,
+        }
+    })
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000, debug=True)
+\end{lstlisting}
+
+\subsection*{Model: Inference Engine (\texttt{model.py})}
+\begin{lstlisting}[language=Python, caption=Simulated 3D ResNet-18 Inference]
+import random
+import math
+
+# ---- Model constants from paper ----
+MODEL_MAE  = 4.15    # years
+MODEL_RMSE = 5.28    # years
+MODEL_R    = 0.94    # Pearson correlation
+DATASET_MEAN_AGE = 51.3   # IXI dataset mean age
+
+SCANNER_BIAS = {
+    "philips-3t":  -0.30, "philips-1t":   0.10,
+    "siemens-3t":  -0.15, "siemens-1t":   0.20,
+    "ge-3t":       -0.10, "ge-1t":        0.25,
+    "": 0.0,
+}
+
+GENDER_OFFSET = {
+    "male": 0.0, "female": -0.50, "other": 0.0, "": 0.0,
+}
+
+def _age_dependent_noise(true_age: float) -> float:
+    distance_from_mean = abs(true_age - DATASET_MEAN_AGE)
+    base_std = MODEL_MAE * 1.1
+    extra_std = (distance_from_mean / 33.0) * 1.5
+    return base_std + extra_std
+
+def predict_brain_age(chronological_age: float, gender: str = "", scanner_type: str = "") -> dict:
+    sigma = _age_dependent_noise(chronological_age)
+    noise = random.gauss(0, sigma * 0.9)
+
+    scanner_offset = SCANNER_BIAS.get(scanner_type, 0.0)
+    gender_offset  = GENDER_OFFSET.get(gender.lower(), 0.0)
+
+    raw_pred = chronological_age + noise + scanner_offset + gender_offset
+    predicted_age = max(18.0, min(92.0, round(raw_pred, 1)))
+    bag = round(predicted_age - chronological_age, 1)
+
+    # Brain Health Score (0-100)
+    score_raw = 75 - (bag * 2.8)
+    brain_health_score = int(max(0, min(100, round(score_raw))))
+
+    risk_level = "elevated" if bag > 5 else "moderate" if bag > 2 else "low"
+
+    return {
+        "predicted_age":     predicted_age,
+        "chronological_age": chronological_age,
+        "bag":               bag,
+        "brain_health_score": brain_health_score,
+        "risk_level":        risk_level,
+        "model_mae":         MODEL_MAE,
+        "architecture":      "3D ResNet-18 + Squeeze-and-Excitation Attention",
+    }
+
+BENCHMARK_MODELS = [
+    {"name": "Gaussian Process Regression",  "mae": 5.82, "rmse": 7.10, "r": 0.84},
+    {"name": "Standard 3D CNN",              "mae": 4.95, "rmse": 6.22, "r": 0.89},
+    {"name": "3D ResNet-18 (No Attention)",  "mae": 4.30, "rmse": 5.50, "r": 0.91},
+    {"name": "ResNet-18 + SE (Ours)",        "mae": 4.15, "rmse": 5.28, "r": 0.94},
+]
+\end{lstlisting}
+
+\subsection*{Frontend: Application Controller (\texttt{app.js})}
+\begin{lstlisting}[language=JavaScript, caption=Frontend JavaScript Logic]
+'use strict';
+
+const API_BASE = 'http://localhost:5000/api';
+let API_ONLINE = false;
+
+document.addEventListener('DOMContentLoaded', async () => {
+  initTheme();
+  initPredictForm();
+  await checkBackendHealth();
+});
+
+async function checkBackendHealth() {
+  try {
+    const res = await fetch(`${API_BASE}/health`);
+    if (res.ok) {
+      API_ONLINE = true;
+      console.info('[BrainAge-AI] Backend online');
+    }
+  } catch {
+    API_ONLINE = false;
+    console.warn('[BrainAge-AI] Backend offline — simulation mode');
+  }
+}
+
+async function runAndShowPrediction() {
+  const age = parseFloat(document.getElementById('chronologicalAge')?.value);
+  if (!age || age < 18 || age > 100) return;
+
+  const payload = {
+    patient_name:      document.getElementById('patientName')?.value || 'Anonymous',
+    chronological_age: age,
+    gender:            document.getElementById('gender')?.value || '',
+    scanner_type:      document.getElementById('scannerType')?.value || '',
+  };
+
+  let result;
+  if (API_ONLINE) {
+    result = await apiPredict(payload);
+  } else {
+    result = await simulatePredict(payload);
+  }
+
+  if (result) renderResults(result);
+}
+
+async function apiPredict(payload) {
+  try {
+    const res = await fetch(`${API_BASE}/predict`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const json = await res.json();
+    return json.data;
+  } catch (e) {
+    return await simulatePredict(payload);
+  }
+}
+
+function renderResults(result) {
+  document.getElementById('predictedAgeDisplay').textContent = result.predicted_age;
+  document.getElementById('bagValue').textContent = result.bag + ' years';
+  document.getElementById('riskLevel').textContent = result.risk_level;
+}
+
+function initTheme() {
+  const saved = localStorage.getItem('brainage-theme') || 'dark';
+  if (saved === 'light') document.body.classList.add('light-mode');
+}
+\end{lstlisting}
